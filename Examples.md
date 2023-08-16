@@ -76,8 +76,9 @@ from screen_manager import GetScreen
 import numpy as np
 import cv2
 
-_, _, width, height = screen.x_y_width_height
+
 screen = GetScreen(1)
+_, _, width, height = screen.x_y_width_height
 start = ScreenCapture(screen.get_monitor)
 
 while True:
