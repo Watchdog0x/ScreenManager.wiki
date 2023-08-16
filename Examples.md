@@ -69,3 +69,23 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## Example 4: Convert the bitmap_data into a NumPy array
+```python
+from screen_manager import GetScreen
+import numpy as np
+import cv2
+
+x, y, width, height = screen.x_y_width_height
+screen = GetScreen(1)
+start = ScreenCapture(screen.get_monitor)
+
+while True:
+    data = start.get_captured_data()
+    image = np.frombuffer(data, dtype=np.uint8).reshape((height, width, 3))
+    cv2.imshow("OpenCV/Numpy normal", image)
+    if cv2.waitKey(25) & 0xFF == ord("q"):
+        cv2.destroyAllWindows()
+        break
+```
+
